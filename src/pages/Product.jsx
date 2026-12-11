@@ -1,6 +1,8 @@
+import { publicAsset } from "../publicAsset.js"
 import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import { getProduct, formatPrice, colorViews } from "../data/products.js"
+import { getBuyUrl } from "../commerce/checkout.js"
 import { useCart } from "../commerce/cart-context.jsx"
 import { useTitle } from "../useTitle.js"
 
@@ -33,6 +35,7 @@ export default function Product() {
     )
   }
 
+  const buyUrl = getBuyUrl(product)
   const color = product.colors.find((item) => item.id === colorId) ?? product.colors[0]
   const views = colorViews(color)
   const current = views.find((item) => item.id === view) ?? views[0]
@@ -54,7 +57,7 @@ export default function Product() {
       <div className="product-layout">
         <div className="product-gallery">
           <div className="product-stage">
-            <img src={current.src} alt={`${product.name} in ${color.name}, ${current.label.toLowerCase()}`} />
+            <img src={publicAsset(current.src)} alt={`${product.name} in ${color.name}, ${current.label.toLowerCase()}`} />
           </div>
           {views.length > 1 && (
             <div className="thumbs" role="group" aria-label="Front or back">
@@ -65,7 +68,7 @@ export default function Product() {
                   aria-pressed={item.id === current.id}
                   onClick={() => setView(item.id)}
                 >
-                  <img src={item.src} alt="" />
+                  <img src={publicAsset(item.src)} alt="" />
                   <span>{item.label}</span>
                 </button>
               ))}
@@ -97,32 +100,43 @@ export default function Product() {
             <p className="choice-name">{color.name}</p>
           </fieldset>
 
-          <fieldset className="field">
-            <legend>Size</legend>
-            <div className="choices">
-              {product.sizes.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  className="size"
-                  aria-pressed={option === size}
-                  onClick={() => {
-                    setSize(option)
-                    setAdded(false)
-                  }}
-                >
-                  {option}
-                </button>
-              ))}
-            </div>
-          </fieldset>
+          {buyUrl ? (
+            <>
+              <div className="hero-actions">
+                <a className="button" href={buyUrl}>Buy Now</a>
+              </div>
+              <p className="meta">Choose available options at the seller’s store.</p>
+            </>
+          ) : (
+            <>
+              <fieldset className="field">
+                <legend>Size</legend>
+                <div className="choices">
+                  {product.sizes.map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      className="size"
+                      aria-pressed={option === size}
+                      onClick={() => {
+                        setSize(option)
+                        setAdded(false)
+                      }}
+                    >
+                      {option}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
 
-          <div className="hero-actions">
-            <button className="button" type="button" onClick={onAdd}>
-              Add to bag
-            </button>
-          </div>
-          {added && (
+              <div className="hero-actions">
+                <button className="button" type="button" onClick={onAdd}>
+                  Add to bag
+                </button>
+              </div>
+            </>
+          )}
+          {!buyUrl && added && (
             <p className="added" role="status">
               Added to your bag. <Link to="/cart">View bag</Link>
             </p>

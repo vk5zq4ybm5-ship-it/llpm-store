@@ -1,3 +1,4 @@
+import { publicAsset } from "../publicAsset.js"
 import { Link } from "react-router-dom"
 import ProductCard from "../components/ProductCard.jsx"
 import { products } from "../data/products.js"
@@ -53,7 +54,7 @@ export default function Home() {
       <section className="wrap section">
         <div className="split">
           <figure className="sketch-frame">
-            <img src="/images/harley-sketch.jpg" alt="The original lighthouse drawing on cream paper" />
+            <img src={publicAsset("/images/harley-sketch.jpg")} alt="The original lighthouse drawing on cream paper" />
           </figure>
           <div>
             <p className="section-label">The drawing</p>

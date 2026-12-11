@@ -31,3 +31,12 @@ export async function beginCheckout(items) {
     items,
   }
 }
+
+export function getBuyUrl(product) {
+  try {
+    const url = new URL(product.buyUrl?.trim())
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : null
+  } catch {
+    return null
+  }
+}

@@ -1,3 +1,4 @@
+import { publicAsset } from "../publicAsset.js"
 import { useState } from "react"
 import { Link } from "react-router-dom"
 import { formatPrice } from "../data/products.js"
@@ -11,8 +12,8 @@ export default function ProductCard({ product }) {
     <article className={`card ${view === "back" ? "show-back" : ""}`}>
       <div className="card-image">
         <Link className="card-photo" to={`/shop/${product.slug}`} aria-label={product.name}>
-          <img className="front" src={color.front} alt="" />
-          {hasBack && <img className="back" src={color.back} alt="" />}
+          <img className="front" src={publicAsset(color.front)} alt="" />
+          {hasBack && <img className="back" src={publicAsset(color.back)} alt="" />}
         </Link>
         {hasBack && (
           <div className="view-toggle" role="group" aria-label={`${product.name} front or back`}>

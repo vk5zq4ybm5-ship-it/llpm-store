@@ -1,3 +1,4 @@
+import { publicAsset } from "../publicAsset.js"
 import { about } from "../data/content.js"
 import { useTitle } from "../useTitle.js"
 
@@ -23,7 +24,7 @@ export default function About() {
           {about.photos.map((photo) => (
             <figure key={photo.id}>
               {photo.src ? (
-                <img src={photo.src} alt={photo.alt || photo.label} />
+                <img src={publicAsset(photo.src)} alt={photo.alt || photo.label} />
               ) : (
                 <div className="photo-frame">
                   <strong>{photo.label}</strong>

@@ -1,6 +1,5 @@
 /**
- * The launch catalog. Six pieces, plus the bracelets list below.
- * Bracelets are not sold from this bag. Someone else already designed them.
+ * The six-piece launch catalog. Set buyUrl to a full seller URL for direct purchase.
  * Leave photo and url empty until Harley has a picture and a direct link.
  *
  * Photos live in public/assets and are referenced by path, so you can
@@ -20,6 +19,7 @@ export const products = [
     name: "LLPM Trucker Hat",
     price: 34,
     featured: true,
+    buyUrl: "",
     description:
       "A mesh-back trucker hat with LLPM embroidered on the front. Forest Green & White has a white front with a forest brim and mesh. Navy & White has a white front with a navy brim and mesh.",
     colors: [
@@ -46,6 +46,7 @@ export const products = [
     name: "LLPM Pocket Tee",
     price: 38,
     featured: true,
+    buyUrl: "",
     description:
       "A heavyweight pocket tee in crisp white or navy. LLPM is on the left chest pocket. The back carries Harley’s lighthouse, with LLPM above the drawing.",
     colors: [
@@ -72,6 +73,7 @@ export const products = [
     name: "LLPM Classic Tee",
     price: 36,
     featured: true,
+    buyUrl: "",
     description:
       "A heavyweight tee, with no pocket, in crisp white or navy. A small LLPM sits on the left chest. The back carries Harley’s lighthouse, with LLPM above the drawing.",
     colors: [
@@ -98,6 +100,7 @@ export const products = [
     name: "LLPM Heavyweight Hoodie",
     price: 68,
     featured: true,
+    buyUrl: "",
     description:
       "A heavyweight pullover hoodie in forest green or navy. A small LLPM sits on the left chest. The back carries Harley’s lighthouse. On navy, LLPM sits above the drawing.",
     colors: [
@@ -124,6 +127,7 @@ export const products = [
     name: "LLPM Canvas Tote",
     price: 28,
     featured: true,
+    buyUrl: "",
     description:
       "A natural canvas tote. LLPM sits above Harley’s lighthouse on the front.",
     colors: [
@@ -142,6 +146,7 @@ export const products = [
     name: "LLPM Oval Sticker",
     price: 4,
     featured: true,
+    buyUrl: "",
     description:
       "A forest-green oval sticker with a white edge and white serif LLPM.",
     colors: [
@@ -153,28 +158,6 @@ export const products = [
       },
     ],
     sizes: ["One size"],
-  },
-]
-
-/**
- * Bracelets live outside this shop. Do not draw artwork for them.
- * photo: a path such as "/images/bracelet-1.jpg", or "" to keep the empty frame.
- * url: a full https link, or "" to show "Link coming soon".
- */
-export const bracelets = [
-  {
-    id: "bracelet-style-1",
-    name: "LLPM Bracelet — Style 1",
-    photo: "",
-    note: "[Harley: add bracelet photo & direct link]",
-    url: "",
-  },
-  {
-    id: "bracelet-style-2",
-    name: "LLPM Bracelet — Style 2",
-    photo: "",
-    note: "[Harley: add bracelet photo & direct link]",
-    url: "",
   },
 ]
 

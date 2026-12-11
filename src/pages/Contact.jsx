@@ -19,7 +19,7 @@ export default function Contact() {
         <p className="lede">{contact.lede}</p>
       </div>
 
-      <div className="about-grid">
+      <div className="contact-grid">
         <div>
           <div className="contact-block">
             <p>
@@ -54,7 +54,7 @@ export default function Contact() {
           )}
         </div>
         <div>
-          <h2 className="page-title" style={{ fontSize: "2rem" }}>
+          <h2>
             Common questions
           </h2>
           <div className="faq">

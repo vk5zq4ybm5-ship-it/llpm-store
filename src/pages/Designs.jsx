@@ -1,4 +1,6 @@
-import { designs } from "../data/designs.js"
+import { Link } from "react-router-dom"
+import { products } from "../data/products.js"
+import { publicAsset } from "../publicAsset.js"
 import { useTitle } from "../useTitle.js"
 
 export default function Designs() {
@@ -6,26 +8,23 @@ export default function Designs() {
   return (
     <div className="wrap page">
       <div className="page-intro">
-        <p className="section-label">Working marks</p>
         <h1 className="page-title">Designs</h1>
-        <p className="lede">
-          These are starter marks, traced from Harley’s lighthouse drawing, for him to revise,
-          redraw, or set aside. The shop photos are the studio pictures. This gallery is the
-          editable artwork behind them.
-        </p>
+        <p className="lede">See how the LLPM lettering and Harley’s lighthouse appear across the six-piece collection.</p>
       </div>
       <div className="design-grid">
-        {designs.map((design) => (
-          <article className="design-card" key={design.id}>
-            <div className={`design-preview ${design.ground}`}>
-              <img src={design.image} alt={design.name} />
-            </div>
-            <h2>{design.name}</h2>
-            <p className="meta">{design.usedOn}</p>
-            <p>{design.note}</p>
-            <p className="file-name">{design.file}</p>
-          </article>
-        ))}
+        {products.map((product) => {
+          const color = product.colors[0]
+          return (
+            <article className="design-card" key={product.id}>
+              <img
+                className="design-preview"
+                src={publicAsset(color.back ?? color.front)}
+                alt={`${product.name} in ${color.name}, ${color.back ? "back" : "front"}`}
+              />
+              <h2><Link to={`/shop/${product.slug}`}>{product.name}</Link></h2>
+            </article>
+          )
+        })}
       </div>
     </div>
   )

@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { NavLink, Link, useLocation } from "react-router-dom"
 import { useCart } from "../commerce/cart-context.jsx"
+
+import BagDrawer from "./BagDrawer.jsx"
 
 const links = [
   ["Shop", "/shop"],
@@ -12,6 +14,7 @@ const links = [
 export default function Header() {
   const { items } = useCart()
   const [open, setOpen] = useState(false)
+  const dialogRef = useRef(null)
   const location = useLocation()
   const count = items.reduce((sum, item) => sum + item.qty, 0)
 
@@ -27,7 +30,7 @@ export default function Header() {
         </Link>
         <nav id="primary-nav" className={open ? "nav open" : "nav"} aria-label="Primary">
           {links.map(([label, to]) => (
-            <NavLink key={to} to={to}>
+            <NavLink key={to} to={to} onClick={() => setOpen(false)}>
               {label}
             </NavLink>
           ))}
@@ -42,12 +45,22 @@ export default function Header() {
           >
             {open ? "Close" : "Menu"}
           </button>
-          <Link className="bag-link" to="/cart">
+          <button
+            className="bag-link"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="bag-drawer"
+            onClick={() => {
+              setOpen(false)
+              dialogRef.current.showModal()
+            }}
+          >
             Bag
             <span className="bag-count">{count}</span>
-          </Link>
+          </button>
         </div>
       </div>
+      <BagDrawer dialogRef={dialogRef} />
     </header>
   )
 }

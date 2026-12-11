@@ -38,15 +38,13 @@ The hat has LLPM embroidered on the front. The pocket tee has LLPM on the chest 
 
 Shirts and the hoodie come in S through XXL. The hat, tote, and sticker are one size. These prices are starter numbers. Change them before anything is offered for sale.
 
-Under the six pieces, the shop shows two blank spots for Patrick bracelets: “LLPM Bracelet — Style 1” and “Style 2.” Someone else already designed those bracelets, so this project does not include bracelet artwork. They are not part of the shopping bag. Each card is waiting for a photo and a link.
-
 ## What is inside this project
 
 Think of the project as a folder of pages, pictures, and two lists you can edit with a normal text editor.
 
 **The two lists you will edit most**
 
-- `src/data/products.js` is the product list. Names, prices, colors, sizes, and which photo to show all live here. The two bracelet cards are at the bottom of the same file, in a separate list called `bracelets`, so they never get added to the bag.
+- `src/data/products.js` is the product list. Names, prices, colors, sizes, photos, and optional seller links all live here.
 - `src/data/content.js` is the writing that is not a product: Patrick’s story, the six photo spots, friends’ memories, the mission, Harley’s contact details, and the FAQ.
 
 **Pictures**
@@ -63,21 +61,21 @@ Think of the project as a folder of pages, pictures, and two lists you can edit 
 - `designs/source/lighthouse-line-art.png` is the original ink scan.
 - `designs/fonts/` holds the lettering used inside those drawings.
 
-The shop photos are the studio pictures in `public/assets/`. The drawings in `designs/` are the artwork you would hand to a printer later. A quiet gallery of those drawings is on the site at `/designs`, linked from the footer. It is not in the main menu.
+The shop photos are the studio pictures in `public/assets/`. The drawings in `designs/` are the artwork you would hand to a printer later. The `/designs` gallery, linked from the footer, shows the artwork on the six current products.
 
 **The pages people click**
 
 Each file in `src/pages/` is one screen:
 
 - `Home.jsx` — the front page
-- `Shop.jsx` — the six pieces, then the bracelet spots
+- `Shop.jsx` — the six pieces
 - `Product.jsx` — one piece, with color and front/back
 - `About.jsx` — Patrick’s story, photos, and memories
 - `Mission.jsx` — the parks
 - `Contact.jsx` — how to reach Harley, plus the FAQ
-- `Cart.jsx` — the shopping bag
+- `Cart.jsx` — the full-page shopping bag. The Bag button opens a drawer with the same contents.
 - `Checkout.jsx` — the “not open yet” page
-- `Designs.jsx` — the drawing gallery
+- `Designs.jsx` — the six-piece design gallery
 
 **How the bag and the look work**
 
@@ -153,26 +151,9 @@ Replace the bracketed lines. To add a fifth memory, copy one whole block (from `
 
 A little lower, `memoryEmail` is the address in “email it to Harley.” Replace `[Harley: add your email]` with your real address. The same kind of placeholder is on the Contact page, under `contact`.
 
-### Add the two bracelet links
+### Add a direct purchase link
 
-At the bottom of `src/data/products.js`, find `bracelets`. Each card looks like this:
-
-```js
-{
-  id: "bracelet-style-1",
-  name: "LLPM Bracelet — Style 1",
-  photo: "",
-  note: "[Harley: add bracelet photo & direct link]",
-  url: "",
-}
-```
-
-1. Put the bracelet photo in `public/images/`, for example `bracelet-1.jpg`.
-2. Set `photo` to `"/images/bracelet-1.jpg"`. Leave it as `""` if you only have a link so far. An empty photo keeps the “Photo to come” frame.
-3. Set `url` to the full link, including `https://`, for example `url: "https://example.com/the-bracelet"`.
-4. Do the same for Style 2.
-
-When `url` is a real web address, the button says “View Bracelet” and opens in a new tab. While `url` is `""`, the button stays “Link coming soon” and cannot be clicked. These cards never go into the shopping bag.
+Set a product’s `buyUrl` in `src/data/products.js` to its full supplier or store URL, such as `https://example.com/products/llpm-pocket-tee`. Its product page will show **Buy Now** and send shoppers to that seller to choose options and purchase. Leave `buyUrl: ""` to keep **Add to bag** and the site's coming-soon checkout.
 
 ### Other words you will want to fill in
 
@@ -234,9 +215,9 @@ Three jobs are separate: showing the website to the world, taking payment and pr
 
 `npm run build` makes a folder of ordinary files (`dist/`). A host’s job is to hand those files to anyone who visits. You do not have to buy a server.
 
-Friendly hosts for a site like this are [Netlify](https://www.netlify.com), [Cloudflare Pages](https://pages.cloudflare.com), and GitHub Pages. Each one lets you connect the project and publish the `dist/` folder. Netlify and Cloudflare have a free starting plan.
+The GitHub Pages preview will be at [vk5zq4ybm5-ship-it.github.io/llpm-store/](https://vk5zq4ybm5-ship-it.github.io/llpm-store/) after the first successful deployment. In the GitHub repository, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The workflow in `.github/workflows/deploy.yml` runs on pushes to `main` or manually from the **Actions** tab.
 
-This project already includes a small file, `public/_redirects`, so Netlify opens pages like `/shop` correctly when someone refreshes. The build also copies the main page to `dist/404.html`, which lets GitHub Pages do the same thing.
+The workflow uses the base path and site URL from GitHub Pages. Local development uses `/`. To reproduce the Pages build locally, run `PAGES_BASE_PATH=/llpm-store npm run build`, then run `PAGES_BASE_PATH=/llpm-store npm run preview` and open `/llpm-store/` on the preview server. The build includes `404.html` so direct links and refreshes reach the right React page on GitHub Pages. Netlify can use the included `public/_redirects` with the default root build.
 
 Publishing the site does not, by itself, take payment. People will still see the “checkout is not open” page until you connect a store.
 
