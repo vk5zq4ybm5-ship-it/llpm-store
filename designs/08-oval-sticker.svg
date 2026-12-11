@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" fill="none">
+  <!--
+    Oval sticker
+    Forest oval with a white edge, a white inner line, and white serif LLPM.
+    Change #1E3D32 to recolor the field, and #F7F7F5 to recolor the edge and letters.
+    Lettering is Cormorant Garamond — files live in designs/fonts (OFL).
+  -->
+  <title>Oval LLPM sticker</title>
+  <ellipse cx="500" cy="340" rx="470" ry="308" fill="#F7F7F5"/>
+  <ellipse cx="500" cy="340" rx="442" ry="284" fill="#1E3D32"/>
+  <ellipse cx="500" cy="340" rx="396" ry="246" fill="none" stroke="#F7F7F5" stroke-width="7"/>
+  <text x="500" y="395" font-family="Cormorant Garamond" font-size="210" font-weight="500" fill="#F7F7F5" text-anchor="middle" letter-spacing="14">LLPM</text>
+</svg>

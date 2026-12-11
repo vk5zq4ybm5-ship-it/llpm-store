@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1400 360" fill="none">
+  <!--
+    LLPM wordmark
+    Starter mark for Harley to revise. Not a final logo. The letters alone, for a chest, a label, or a hem.
+    Ink is every #1E3D32 (forest) or #F4EFE4 (cream). Change those values to recolor.
+    The lighthouse path is traced from Harley's drawing (designs/lighthouse-line.svg).
+    Lettering is Cormorant Garamond — files live in designs/fonts (OFL).
+  -->
+  <title>LLPM wordmark</title>
+  <text x="700.00" y="250.00" font-family="Cormorant Garamond" font-size="210" font-weight="500" fill="#1E3D32" text-anchor="middle" letter-spacing="16">LLPM</text>
+</svg>
