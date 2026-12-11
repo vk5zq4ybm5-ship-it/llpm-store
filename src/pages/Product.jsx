@@ -100,43 +100,42 @@ export default function Product() {
             <p className="choice-name">{color.name}</p>
           </fieldset>
 
-          {buyUrl ? (
-            <>
-              <div className="hero-actions">
-                <a className="button" href={buyUrl}>Buy Now</a>
-              </div>
-              <p className="meta">Choose available options at the seller’s store.</p>
-            </>
-          ) : (
-            <>
-              <fieldset className="field">
-                <legend>Size</legend>
-                <div className="choices">
-                  {product.sizes.map((option) => (
-                    <button
-                      key={option}
-                      type="button"
-                      className="size"
-                      aria-pressed={option === size}
-                      onClick={() => {
-                        setSize(option)
-                        setAdded(false)
-                      }}
-                    >
-                      {option}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-
-              <div className="hero-actions">
-                <button className="button" type="button" onClick={onAdd}>
-                  Add to bag
+          <fieldset className="field">
+            <legend>Size</legend>
+            <div className="choices">
+              {product.sizes.map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  className="size"
+                  aria-pressed={option === size}
+                  onClick={() => {
+                    setSize(option)
+                    setAdded(false)
+                  }}
+                >
+                  {option}
                 </button>
-              </div>
-            </>
-          )}
-          {!buyUrl && added && (
+              ))}
+            </div>
+          </fieldset>
+
+          <div className="hero-actions">
+            {buyUrl && (
+              <a className="button" href={buyUrl} target="_blank" rel="noopener noreferrer">
+                Buy Now
+              </a>
+            )}
+            <button
+              className={buyUrl ? "button secondary" : "button"}
+              type="button"
+              onClick={onAdd}
+            >
+              Add to bag
+            </button>
+          </div>
+          {buyUrl && <p className="meta">Confirm your options and quantity on Printify.</p>}
+          {added && (
             <p className="added" role="status">
               Added to your bag. <Link to="/cart">View bag</Link>
             </p>

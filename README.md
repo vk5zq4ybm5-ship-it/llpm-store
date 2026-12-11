@@ -21,7 +21,7 @@ Anyone who opens the site can:
 
 The bag is remembered on that person’s own computer, in their browser. It is not sent anywhere.
 
-**Checkout does not charge a real credit card yet.** The checkout page is a placeholder that says the shop is not open for payment. Nothing is printed or shipped. The email signup box thanks the person and then says the address was not saved. The contact form is the same kind of stand-in: it looks finished, and it does not send a message.
+The six products are available through the [LLPM Printify Pop-Up Store](https://livelikepatrickmoore.printify.me). Buy Now links on product pages and in the bag open the corresponding Printify listing in a new tab, where shoppers confirm their selections and pay. The email signup box thanks the person and then says the address was not saved. The contact form is the same kind of stand-in: it looks finished, and it does not send a message.
 
 The six pieces, with the starter prices:
 
@@ -74,7 +74,7 @@ Each file in `src/pages/` is one screen:
 - `Mission.jsx` — the parks
 - `Contact.jsx` — how to reach Harley, plus the FAQ
 - `Cart.jsx` — the full-page shopping bag. The Bag button opens a drawer with the same contents.
-- `Checkout.jsx` — the “not open yet” page
+- `Checkout.jsx` — checkout links for the current bag
 - `Designs.jsx` — the six-piece design gallery
 
 **How the bag and the look work**
@@ -82,7 +82,7 @@ Each file in `src/pages/` is one screen:
 - `src/commerce/cart-context.jsx` is the shopping bag. It keeps the chosen piece, color, size, and quantity on that person’s computer.
 - `src/commerce/checkout.js` is the single spot that would later hand the bag to a real payment system. Right now it answers “coming soon.”
 - `src/index.css` is the look: forest green, cream, the spacing, and how the photos sit.
-- `index.html` loads the two typefaces, Cormorant Garamond for headings and Source Sans 3 for the rest of the words.
+- `index.html` loads the two typefaces, Cormorant Garamond for headings and Inter for the rest of the words.
 
 Anything written in square brackets is waiting on Harley, for example `[Harley: write about Patrick here]`. The site only states three facts about Patrick: his name, that he was Harley’s friend, and that he died young. Fill in the rest yourself, in your own words.
 
@@ -153,7 +153,7 @@ A little lower, `memoryEmail` is the address in “email it to Harley.” Replac
 
 ### Add a direct purchase link
 
-Set a product’s `buyUrl` in `src/data/products.js` to its full supplier or store URL, such as `https://example.com/products/llpm-pocket-tee`. Its product page will show **Buy Now** and send shoppers to that seller to choose options and purchase. Leave `buyUrl: ""` to keep **Add to bag** and the site's coming-soon checkout.
+Set a product’s `buyUrl` in `src/data/products.js` to its full supplier or store URL, such as `https://example.com/products/llpm-pocket-tee`. Its product page and bag entry will show **Buy Now** and send shoppers to that seller to choose options and purchase. Leave `buyUrl: ""` to keep **Add to bag** and the site's coming-soon checkout.
 
 ### Other words you will want to fill in
 
@@ -217,11 +217,11 @@ Three jobs are separate: showing the website to the world, taking payment and pr
 
 The GitHub Pages preview will be at [vk5zq4ybm5-ship-it.github.io/llpm-store/](https://vk5zq4ybm5-ship-it.github.io/llpm-store/) after the first successful deployment. In the GitHub repository, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The workflow in `.github/workflows/deploy.yml` runs on pushes to `main` or manually from the **Actions** tab.
 
-The workflow uses the base path and site URL from GitHub Pages. Local development uses `/`. To reproduce the Pages build locally, run `PAGES_BASE_PATH=/llpm-store npm run build`, then run `PAGES_BASE_PATH=/llpm-store npm run preview` and open `/llpm-store/` on the preview server. The build includes `404.html` so direct links and refreshes reach the right React page on GitHub Pages. Netlify can use the included `public/_redirects` with the default root build.
+The workflow builds with the `/llpm-store/` base path and uses the site URL from GitHub Pages. Local development uses `/`. To reproduce the Pages build locally, run `PAGES_BASE_PATH=/llpm-store npm run build`, then run `PAGES_BASE_PATH=/llpm-store npm run preview` and open `/llpm-store/` on the preview server. The build includes `404.html` so direct links and refreshes reach the right React page on GitHub Pages. Netlify can use the included `public/_redirects` with the default root build.
 
-Publishing the site does not, by itself, take payment. People will still see the “checkout is not open” page until you connect a store.
+Printify handles checkout, payment, and fulfillment for the linked products.
 
-### 2. Connect a print-on-demand shop
+### 2. Alternative print-on-demand integrations
 
 Print on demand means you do not buy a pile of shirts first. When someone pays, a printer makes that one item and mails it. You set a price above their cost, and the difference is what the shop keeps.
 

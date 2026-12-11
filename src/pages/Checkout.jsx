@@ -2,7 +2,8 @@ import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { products, formatPrice } from "../data/products.js"
 import { useCart } from "../commerce/cart-context.jsx"
-import { beginCheckout } from "../commerce/checkout.js"
+import BagContents from "../components/BagContents.jsx"
+import { beginCheckout, getBuyUrl } from "../commerce/checkout.js"
 import { useTitle } from "../useTitle.js"
 
 export default function Checkout() {
@@ -28,6 +29,17 @@ export default function Checkout() {
       return { line, product, color }
     })
     .filter(Boolean)
+
+  if (lines.length && lines.every(({ product }) => getBuyUrl(product))) {
+    return (
+      <div className="wrap page">
+        <div className="page-intro">
+          <h1 className="page-title">Checkout</h1>
+        </div>
+        <BagContents />
+      </div>
+    )
+  }
 
   const subtotal = lines.reduce((sum, entry) => sum + entry.product.price * entry.line.qty, 0)
 

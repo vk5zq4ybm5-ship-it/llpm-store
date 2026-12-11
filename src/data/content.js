@@ -93,6 +93,6 @@ export const faqs = [
   {
     question: "When can I check out?",
     answer:
-      "Checkout isn't open yet. You can still put pieces in your bag and look through the collection. [Harley: remove this question once checkout is connected.]",
+      "Select Buy Now on a product page or in your bag to open that item on Printify. Confirm your options and quantity there, then complete checkout on Printify.",
   },
 ]
